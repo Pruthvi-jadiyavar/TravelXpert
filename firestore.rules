@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Public read-only travel catalog & metadata (writes only via Admin SDK / backend pipeline)
+    match /places/{placeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /destinations/{destId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /states/{stateId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /images/{imageId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /price_snapshots/{snapshotId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /data_sources/{sourceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Import job metadata is restricted from public/client tampering
+    match /import_jobs/{jobId} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    // User profiles: each user can read/write only their own profile
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Saved trips: protected per authenticated user
+    match /saved_trips/{tripId} {
+      allow read: if isSignedIn() && resource.data.user_id == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.user_id == request.auth.uid;
+    }
+
+    // Legacy trips collection support if existing documents exist
+    match /trips/{tripId} {
+      allow read: if isSignedIn() && resource.data.user_id == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.user_id == request.auth.uid;
+    }
+  }
+}

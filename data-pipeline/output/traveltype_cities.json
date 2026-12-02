@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "kottayam",
+    "name": "Kottayam",
+    "name_en": null,
+    "country_iso2": "IN",
+    "lat": 9.591666666,
+    "lng": 76.522222222,
+    "poi_count": 5204,
+    "wikidata_qid": "Q659887"
+  },
+  {
+    "slug": "kochi",
+    "name": "Kochi",
+    "name_en": null,
+    "country_iso2": "IN",
+    "lat": 9.966666666,
+    "lng": 76.283333333,
+    "poi_count": 4363,
+    "wikidata_qid": "Q1800"
+  },
+  {
+    "slug": "thrissur",
+    "name": "Thrissur",
+    "name_en": null,
+    "country_iso2": "IN",
+    "lat": 10.52,
+    "lng": 76.21,
+    "poi_count": 3554,
+    "wikidata_qid": "Q163798"
+  }
+]
